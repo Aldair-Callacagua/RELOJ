@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Reloj en Espejo</title>
+    <meta charset="utf-8">
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+        }
+        
+        .container {
+            background: white;
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            text-align: center;
+            max-width: 400px;
+        }
+        
+        h2 {
+            color: #333;
+            margin-bottom: 30px;
+        }
+        
+        input {
+            padding: 12px;
+            font-size: 18px;
+            border: 2px solid #667eea;
+            border-radius: 8px;
+            width: 100%;
+            box-sizing: border-box;
+            margin-bottom: 15px;
+        }
+        
+        button {
+            padding: 12px 30px;
+            font-size: 16px;
+            background: #667eea;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            width: 100%;
+            transition: background 0.3s;
+        }
+        
+        button:hover {
+            background: #764ba2;
+        }
+        
+        #resultado {
+            margin-top: 20px;
+            font-size: 18px;
+            color: #333;
+            min-height: 30px;
+        }
+        
+        .exito {
+            color: #27ae60;
+            font-weight: bold;
+        }
+        
+        .error {
+            color: #e74c3c;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>¿Qué hora ves en el espejo?</h2>
+        <input type="text" id="entrada" placeholder="hh:mm" maxlength="5">
+        <button onclick="calcular()">Calcular hora real</button>
+        <p id="resultado"></p>
+    </div>
+
+    <script>
+    function calcular() {
+        const entrada = document.getElementById("entrada").value.trim();
+        const resultado = document.getElementById("resultado");
+        
+        if (!entrada) {
+            resultado.innerHTML = "Ingresa una hora (hh:mm)";
+            resultado.className = "error";
+            return;
+        }
+        
+        const partes = entrada.split(':');
+        if (partes.length !== 2 || !partes[0] || !partes[1]) {
+            resultado.innerHTML = "Formato incorrecto (ej: 10:35)";
+            resultado.className = "error";
+            return;
+        }
+        
+        let h = parseInt(partes[0]);
+        let m = parseInt(partes[1]);
+        
+        if (isNaN(h) || isNaN(m) || h < 1 || h > 12 || m < 0 || m > 59) {
+            resultado.innerHTML = "Horas: 1-12 | Minutos: 0-59";
+            resultado.className = "error";
+            return;
+        }
+        
+        let nuevaH = (m === 0) ? (12 - h) : (11 - h);
+        let nuevaM = (m === 0) ? 0 : (60 - m);
+        
+        if (nuevaH <= 0) nuevaH += 12;
+        
+        const horaFormato = nuevaH.toString().padStart(2, '0') + ':' + nuevaM.toString().padStart(2, '0');
+        resultado.innerHTML = `La hora real es: <b>${horaFormato}</b>`;
+        resultado.className = "exito";
+    }
+    
+    document.getElementById("entrada").addEventListener("keypress", function(e) {
+        if (e.key === "Enter") calcular();
+    });
+    </script>
+</body>
+</html>
